@@ -40,3 +40,8 @@ lid,seq,plid,eid,      peid,    content,Note,       gid,eid,      peid,     seq,
 114,480, 105,/body,    body,    -,      # /body,    10, /body,    body,     2,  -,     }
 115,500, 100,/for,     for,     -,      # /for,     10, /for,     for,      3,
 ```
+
+**Description:**
+1. Column lid to Note is in database table "logic". This is the format of logic after loading into the system.
+2. Column gid to newline is in table "rules". The table contains the rules for generating source code in target language.
+
