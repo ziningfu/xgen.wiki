@@ -49,10 +49,10 @@ plid: parent logic record id<br>
 eid: element id of the XML language. Each element in teh language has unique eid<br>
 peid: parent element id, describe which element the current element belongs to<br>
 content: store programmer values, such as variables, constants, etc.<br>
-Note that eid and peid deco data for "logic" table is for reading purpose, They are integer id in real table, just as in right part "rule" table.
+Note that eid and peid data for "logic" table is for reading purpose, They are integer id in real table, just as in right part "rule" table.
 2. Column gid to newline is in table "rules". The table contains the rules for generating source code in target language. Column description:<br>
 gid: language id, assume 10 for Java<br>
-eid, peid: same as above<br>
+eid, peid: same as above, but in integer form<br>
 seq: rule sequence number. "-1": put the output to top of the code file.<br>
 idt: indent for source code format control. "+": increase indent level by 1; "-": decrease indent level by 1<br>
 prefix: target language keywords, separator, etc.<br>
@@ -62,16 +62,19 @@ newline: whether or not change to new line.<br>
 3. Rough Logic<br>
 ```
 Initialize an empty node tree.
-Get top element of a logic, add it as root node of the tree.<br>
-Call a recursive "makeTree" function by passing the root logic node into it.<br>
-Travel the tree （depth-first), for each node, output indent, prefix (optional), substituted content
-  value, suffix (optional), and change line (optional).
+Get top element of a logic, add it as root node of the tree.
+Call a recursive "makeTree" function by passing the root logic node into it.
+Travel the tree （depth-first), for each node, output indent, prefix, substituted content
+  value, suffix, and change line, if appropriate.
 ```
 The recursive method "makeTree" logic:
 ```
-Left outer join the child element to "rule" table by using eid and peid. Return if nothing is found.<br>
-For each child element of current node, make a node for each rule record, add it into the tree as next child
-  node of the parent node. Call "makeTree" itself by passing current child node into it.
+Get all child records of current parameter node from "logic" table. Return if nothing is found.
+For each child logic record:
+  Left outer join the child logic record to "rule" table by using eid and peid.
+  For each rule record of the logic record:
+    make a node for current logic and rule record, add it into the tree as next child node of the parent node. 
+    Call "makeTree" itself by passing current child node into it.
 ```
 The generated Java code looks like:
 ```
